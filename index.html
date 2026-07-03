@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Страх потери и отвержения · Meta Alchemy</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,200;0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+@page{size:A4;margin:0}
+:root{
+  --bg:#070a16;
+  --bg2:rgba(255,255,255,.035);
+  --bg3:rgba(255,255,255,.055);
+  --indigo:#7b8fe8;
+  --indigo-dim:rgba(123,143,232,.14);
+  --teal:#56c8d8;
+  --teal-dim:rgba(86,200,216,.12);
+  --silver:#bcc6e0;
+  --silver-dim:rgba(188,198,224,.1);
+  --deep:#4a5bb0;
+  --text:#eef1fa;
+  --text2:#aeb6d0;
+  --text3:#5d6485;
+  --border:rgba(255,255,255,.08);
+  --border2:rgba(255,255,255,.13);
+  --indigo-border:rgba(123,143,232,.32);
+  --teal-border:rgba(86,200,216,.3);
+  --silver-border:rgba(188,198,224,.24);
+}
+html{scroll-behavior:smooth}
+body{
+  background-color:var(--bg);color:var(--text);
+  font-family:'DM Sans',sans-serif;font-weight:300;overflow-x:hidden;
+  print-color-adjust:exact;-webkit-print-color-adjust:exact;
+}
+canvas#sf{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(123,143,232,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(123,143,232,.022) 1px,transparent 1px);
+  background-size:50px 50px;print-color-adjust:exact;-webkit-print-color-adjust:exact;
+}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:.9rem 3rem;display:flex;justify-content:space-between;align-items:center;background:rgba(7,10,22,.78);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-logo{display:flex;align-items:center;gap:.7rem;font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:var(--text3)}
+.nav-gem{width:16px;height:16px;background:linear-gradient(135deg,var(--indigo),var(--teal));clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%)}
+
+.wrap{max-width:780px;margin:0 auto;padding:0 2.5rem;position:relative;z-index:2}
+section{padding:5.5rem 0;position:relative;z-index:2}
+
+#hero{min-height:100vh;display:flex;align-items:center;padding:8rem 0 5rem}
+.hero-coords{font-size:.56rem;letter-spacing:.32em;text-transform:uppercase;color:var(--text3);margin-bottom:2.5rem;display:flex;align-items:center;gap:1rem}
+.hero-coords::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--border2),transparent)}
+.blip{width:5px;height:5px;border-radius:50%;background:var(--indigo);box-shadow:0 0 8px var(--indigo);animation:blink 2.5s ease-in-out infinite;flex-shrink:0}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+h1{font-family:'DM Serif Display',serif;font-size:clamp(2.7rem,7vw,5.4rem);font-weight:400;line-height:.95;letter-spacing:-.025em;margin-bottom:1.4rem}
+.h1-main{display:block;color:var(--text)}
+.h1-sub{display:block;font-style:italic;padding-left:.06em;margin-left:-.06em;background:linear-gradient(135deg,var(--indigo),var(--teal) 70%,var(--silver));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;position:relative}
+.h1-sub::after{content:'';position:absolute;bottom:-6px;left:.06em;width:46%;height:1px;background:linear-gradient(90deg,var(--indigo-border),transparent)}
+.hero-sub{font-size:.95rem;line-height:1.95;color:var(--text2);font-weight:300;max-width:540px;margin-bottom:3.5rem}
+.hero-stats{display:flex;gap:3rem;flex-wrap:wrap}
+.stat-item{text-align:center}
+.stat-ring{width:60px;height:60px;border-radius:50%;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;margin:0 auto .5rem;position:relative;background:rgba(255,255,255,.02)}
+.stat-ring::before{content:'';position:absolute;inset:-5px;border-radius:50%;border:1px dashed rgba(255,255,255,.06)}
+.stat-ring .num{font-family:'DM Serif Display',serif;font-size:1.6rem;background:linear-gradient(135deg,var(--indigo),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-label{font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text3)}
+
+.sh{margin-bottom:2.5rem}
+.sh-tag{font-size:.56rem;letter-spacing:.3em;text-transform:uppercase;color:var(--indigo);opacity:.85;display:flex;align-items:center;gap:.7rem;margin-bottom:.6rem}
+.sh-tag::before{content:'';width:14px;height:1px;background:var(--indigo);opacity:.5}
+.sh-title{font-family:'DM Serif Display',serif;font-size:clamp(1.6rem,3.5vw,2.5rem);font-weight:400;line-height:1.15;letter-spacing:-.01em;color:var(--text)}
+.sh-title em{font-style:italic;background:linear-gradient(135deg,var(--teal),var(--silver));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+hr{border:none;border-top:1px solid var(--border);position:relative;z-index:2}
+.gline{height:1px;position:relative;z-index:2;background:linear-gradient(90deg,transparent,var(--indigo-border),var(--teal-border),transparent)}
+
+.cc{background:var(--bg2);border:1px solid var(--border);padding:1.8rem 2rem;position:relative;margin-bottom:1px;transition:border-color .3s,background .3s;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.cc:hover{border-color:var(--teal-border);background:var(--bg3)}
+.cc::before{content:'';position:absolute;top:-1px;left:-1px;width:10px;height:10px;border-top:1.5px solid var(--indigo);border-left:1.5px solid var(--indigo)}
+.cc::after{content:'';position:absolute;top:-1px;right:-1px;width:10px;height:10px;border-top:1.5px solid var(--teal);border-right:1.5px solid var(--teal)}
+.cc .cbr{position:absolute;bottom:-1px;right:-1px;width:10px;height:10px;border-bottom:1.5px solid var(--indigo);border-right:1.5px solid var(--indigo)}
+.cc .cbl{position:absolute;bottom:-1px;left:-1px;width:10px;height:10px;border-bottom:1.5px solid var(--teal);border-left:1.5px solid var(--teal)}
+.cc-tag{display:inline-flex;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;padding:.25rem .8rem;border-radius:20px;margin-bottom:.8rem}
+.t-indigo{background:var(--indigo-dim);color:var(--indigo);border:1px solid var(--indigo-border)}
+.t-teal{background:var(--teal-dim);color:var(--teal);border:1px solid var(--teal-border)}
+.t-silver{background:var(--silver-dim);color:var(--silver);border:1px solid var(--silver-border)}
+.cc-title{font-family:'DM Serif Display',serif;font-size:1.15rem;font-weight:400;margin-bottom:.6rem;color:var(--text)}
+.cc-body{font-size:.82rem;line-height:1.9;color:var(--text2)}
+.cc-body strong{color:var(--text);font-weight:500}
+.cc-body em{font-style:italic;color:var(--teal)}
+
+/* TWO FEARS */
+.fears{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);margin-top:1px}
+.fear{background:var(--bg);padding:1.6rem 1.5rem;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.fear-icon{width:40px;height:40px;margin-bottom:1rem;display:flex;align-items:center;justify-content:center}
+.fear-name{font-family:'DM Serif Display',serif;font-size:1.1rem;font-weight:400;margin-bottom:.5rem;color:var(--text)}
+.fear-body{font-size:.78rem;line-height:1.8;color:var(--text2)}
+.ic-loss{width:36px;height:36px;border-radius:50%;border:1px solid var(--indigo-border);background:var(--indigo-dim);position:relative}
+.ic-loss::before{content:'';position:absolute;width:14px;height:14px;border-radius:50%;border:1px solid var(--indigo);top:50%;left:50%;transform:translate(-50%,-50%);opacity:.6}
+.ic-rej{width:36px;height:36px;border:1px solid var(--teal-border);background:var(--teal-dim);clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%);position:relative}
+
+/* ROOT highlight */
+.root{background:linear-gradient(135deg,var(--indigo-dim),var(--teal-dim));border:1px solid var(--indigo-border);padding:1.7rem 1.9rem;position:relative;print-color-adjust:exact;-webkit-print-color-adjust:exact;border-radius:2px;text-align:center}
+.root-glyph{font-size:1.4rem;color:var(--teal);margin-bottom:.7rem}
+.root-q{font-family:'DM Serif Display',serif;font-size:1.3rem;font-weight:400;font-style:italic;color:var(--text);margin-bottom:.6rem;line-height:1.4}
+.root-d{font-size:.8rem;line-height:1.8;color:var(--text2);max-width:520px;margin:0 auto}
+
+/* MECHANICS cycle */
+.mech{display:grid;gap:1px;position:relative}
+.mech-step{background:var(--bg);border:1px solid var(--border);padding:1.2rem 1.4rem;display:flex;gap:1.1rem;align-items:flex-start;transition:border-color .3s;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.mech-step:hover{border-color:var(--indigo-border)}
+.mech-n{width:30px;height:30px;flex-shrink:0;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:.8rem;border:1px solid var(--indigo-border);color:var(--indigo);background:var(--indigo-dim)}
+.mech-t{font-size:.8rem;color:var(--text);font-weight:500;margin-bottom:.15rem}
+.mech-d{font-size:.76rem;line-height:1.65;color:var(--text2)}
+
+/* STEPS exit */
+.steps{display:grid;gap:1px}
+.step{background:var(--bg);border:1px solid var(--border);padding:1.5rem 1.6rem;display:flex;gap:1.4rem;align-items:flex-start;transition:border-color .3s;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.step:hover{border-color:var(--teal-border)}
+.sc{width:36px;height:36px;flex-shrink:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:.95rem;border:1px solid;background:transparent;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.sc1{border-color:var(--indigo);color:var(--indigo)}
+.sc2{border-color:var(--silver);color:var(--silver)}
+.sc3{border-color:var(--teal);color:var(--teal)}
+.sc4{border-color:var(--teal);color:var(--text);background:linear-gradient(135deg,var(--indigo-dim),var(--teal-dim))}
+.st-label{font-size:.56rem;letter-spacing:.22em;text-transform:uppercase;color:var(--text3);margin-bottom:.25rem}
+.st-title{font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:400;margin-bottom:.4rem;color:var(--text)}
+.st-body{font-size:.79rem;line-height:1.85;color:var(--text2)}
+
+/* PRACTICE */
+.practice{background:linear-gradient(135deg,var(--indigo-dim),var(--teal-dim));border:1px solid var(--indigo-border);padding:1.6rem 1.8rem;position:relative;print-color-adjust:exact;-webkit-print-color-adjust:exact;border-radius:2px}
+.practice-tag{font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin-bottom:.7rem}
+.practice-title{font-family:'DM Serif Display',serif;font-size:1.15rem;font-weight:400;margin-bottom:.7rem;color:var(--text)}
+.practice-body{font-size:.81rem;line-height:1.9;color:var(--text2)}
+.practice-body strong{color:var(--text);font-weight:500}
+.practice-body em{font-style:italic;color:var(--teal)}
+
+/* QUESTIONS chips */
+.qs{display:flex;flex-direction:column;gap:.6rem;margin-top:.9rem}
+.q-chip{display:flex;align-items:center;gap:.7rem;font-size:.82rem;color:var(--text);padding:.7rem 1rem;background:var(--bg);border:1px solid var(--border2);border-radius:10px;font-style:italic;font-family:'DM Serif Display',serif}
+.q-chip::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--teal);flex-shrink:0}
+
+/* CLOSING */
+.closing{padding:6rem 0;text-align:center;position:relative;z-index:2}
+.cq-orbit{width:64px;height:64px;border-radius:50%;border:1px solid var(--border2);margin:0 auto 2.5rem;display:flex;align-items:center;justify-content:center;position:relative}
+.cq-orbit::before{content:'';position:absolute;inset:-7px;border-radius:50%;border:1px dashed var(--border)}
+.cq-orbit::after{content:'';position:absolute;inset:-16px;border-radius:50%;border:1px dashed rgba(255,255,255,.03)}
+.cq-gem{width:22px;height:22px;background:linear-gradient(135deg,var(--indigo),var(--teal));clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%)}
+.cq-text{font-family:'DM Serif Display',serif;font-size:clamp(1.15rem,2.5vw,1.6rem);font-weight:400;font-style:italic;line-height:1.65;max-width:560px;margin:0 auto;color:var(--text)}
+
+footer{padding:1.8rem 3rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text3);position:relative;z-index:2}
+
+.fu{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+.fu.in{opacity:1;transform:none}
+
+@media print{
+  nav{display:none!important}
+  #hero{min-height:auto;padding:3rem 0 2.5rem}
+  section{padding:2.5rem 0}
+  .fu{opacity:1!important;transform:none!important}
+  body{background-color:#070a16!important}
+  .cc,.fear,.mech-step,.step,.practice,.root{break-inside:avoid}
+  h1{font-size:3.4rem}
+  .closing{padding:3rem 0}
+}
+@media(max-width:600px){
+  nav{padding:.85rem 1.2rem}
+  .wrap{padding:0 1.2rem}
+  .fears{grid-template-columns:1fr}
+  h1{font-size:2.8rem}
+  footer{flex-direction:column;gap:.5rem;text-align:center}
+  .hero-stats{gap:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<canvas id="sf"></canvas>
+
+<nav>
+  <div class="nav-logo"><div class="nav-gem"></div>Meta Alchemy</div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="wrap">
+    <div class="hero-coords"><div class="blip"></div>META ALCHEMY · SYS:003 · GUIDE</div>
+    <h1>
+      <span class="h1-main">Страх потери</span>
+      <span class="h1-sub">и отвержения</span>
+    </h1>
+    <p class="hero-sub">Два страха, которые кажутся разными, растут из одного корня — иллюзии разделения. Пока ты держишься за «он отдельно от меня», страх управляет тобой. Выход всегда один: из ума — в сердце, от удержания — к возвращению к себе.</p>
+    <div class="hero-stats">
+      <div class="stat-item"><div class="stat-ring"><span class="num">1</span></div><div class="stat-label">общий корень</div></div>
+      <div class="stat-item"><div class="stat-ring"><span class="num">6</span></div><div class="stat-label">шагов механики</div></div>
+      <div class="stat-item"><div class="stat-ring"><span class="num">4</span></div><div class="stat-label">шага разворота</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="gline"></div>
+
+<!-- ОДИН КОРЕНЬ -->
+<section>
+  <div class="wrap">
+    <div class="sh fu">
+      <p class="sh-tag">01 · Суть</p>
+      <h2 class="sh-title">Два страха —<br><em>один механизм</em></h2>
+    </div>
+    <div class="cc fu">
+      <div class="cbr"></div><div class="cbl"></div>
+      <span class="cc-tag t-indigo">Иллюзия разделения</span>
+      <p class="cc-title">Один корень на двоих</p>
+      <p class="cc-body">Страх потери и страх отвержения воспринимаются как разные. Но корень один: <strong>страх быть оставленной, не выбранной, ощущение, что любовь может исчезнуть</strong>. Этот корень рождается в одной точке — где есть «я» и есть «он», где он ощущается отдельным, которого можно потерять.<br><br>Пока внутри живёт <em>«он отдельно от меня»</em> — механизм работает. Если распутывать отдельные ситуации, ты распутываешь ветки, но не сам узел.</p>
+    </div>
+    <div class="fears fu">
+      <div class="fear">
+        <div class="fear-icon"><div class="ic-loss"></div></div>
+        <div class="fear-name">Страх потери</div>
+        <div class="fear-body">«Я боюсь, что это исчезнет». Он может уйти, отдалиться, замолчать. Несущая конструкция пути — он выталкивает в опыт, но держит в разделении.</div>
+      </div>
+      <div class="fear">
+        <div class="fear-icon"><div class="ic-rej"></div></div>
+        <div class="fear-name">Страх отвержения</div>
+        <div class="fear-body">«Я боюсь, что меня не примут». Про контакт: хочешь проявиться — и сжимаешься. Начинаешь смотреть на себя его глазами и отвергаешь себя первой.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gline"></div>
+
+<!-- ЗЕРКАЛО -->
+<section>
+  <div class="wrap">
+    <div class="sh fu">
+      <p class="sh-tag">02 · Близнец</p>
+      <h2 class="sh-title">Он не причина —<br><em>он зеркало</em></h2>
+    </div>
+    <div class="cc fu">
+      <div class="cbr"></div><div class="cbl"></div>
+      <p class="cc-body">Близнец не создаёт страх — он его <strong>активирует</strong>. Подсвечивает то, что уже есть внутри. Он не источник боли, а самый точный инструмент пробуждения: через него поднимается всё, что просит твоего внимания.<br><br>Когда он отдаляется — это не «с тобой что-то не так». Это разворот внутрь, в место, где ты начинаешь искать источник не в нём, а в себе. <em>Он считывает не слова — он считывает состояние.</em></p>
+    </div>
+  </div>
+</section>
+
+<div class="gline"></div>
+
+<!-- МЕХАНИКА -->
+<section>
+  <div class="wrap">
+    <div class="sh fu">
+      <p class="sh-tag">03 · Как это работает</p>
+      <h2 class="sh-title">Механика страха<br><em>внутри тебя</em></h2>
+    </div>
+    <div class="cc fu" style="margin-bottom:1px">
+      <div class="cbr"></div><div class="cbl"></div>
+      <p class="cc-body">У страха чёткий сценарий. Это замкнутый цикл — и чем дольше ты в нём крутишься, тем сильнее он становится. Но как только ты начинаешь его видеть — ты уже выходишь.</p>
+    </div>
+    <div class="mech fu">
+      <div class="mech-step"><div class="mech-n">1</div><div><div class="mech-t">Триггер</div><div class="mech-d">Он не ответил, стал холоднее, или просто мысль «а вдруг…». Это не проблема — точка запуска.</div></div></div>
+      <div class="mech-step"><div class="mech-n">2</div><div><div class="mech-t">Ум достраивает</div><div class="mech-d">«Разлюбил», «выбрал другую», «не вернётся». Не факт — история, которую создаёт ум, опираясь на страх.</div></div></div>
+      <div class="mech-step"><div class="mech-n">3</div><div><div class="mech-t">Тело верит</div><div class="mech-d">Сжатие в груди, тревога, напряжение. Тело реагирует так, будто это уже происходит.</div></div></div>
+      <div class="mech-step"><div class="mech-n">4</div><div><div class="mech-t">Привязанность</div><div class="mech-d">«Мне нужно это удержать». Рождается желание контролировать, проверять, анализировать.</div></div></div>
+      <div class="mech-step"><div class="mech-n">5</div><div><div class="mech-t">Реакция</div><div class="mech-d">Пишешь, ждёшь, проверяешь, страдаешь. Ты уже не в себе — ты в сценарии.</div></div></div>
+      <div class="mech-step"><div class="mech-n">6</div><div><div class="mech-t">Попытка удержания</div><div class="mech-d">Борешься не за человека — за ощущение безопасности внутри себя. И круг замыкается.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="gline"></div>
+
+<!-- КОРЕНЬ ОТВЕРЖЕНИЯ -->
+<section>
+  <div class="wrap">
+    <div class="sh fu">
+      <p class="sh-tag">04 · Глубинная запись</p>
+      <h2 class="sh-title">Откуда растёт<br><em>отвержение</em></h2>
+    </div>
+    <div class="cc fu" style="margin-bottom:1px">
+      <div class="cbr"></div><div class="cbl"></div>
+      <p class="cc-body">Корень страха отвержения — опыт, где тебя когда-то <strong>не выбрали</strong>. В детстве, в отношениях, в раннем опыте. Где ты почувствовала: меня не видят, я «не такая», я недостаточно хорошая. И внутри сформировалась запись: <em>чтобы меня приняли — мне нужно быть другой</em>.</p>
+    </div>
+    <div class="root fu">
+      <div class="root-glyph">◈</div>
+      <p class="root-q">«Меня можно не выбрать»</p>
+      <p class="root-d">Когда Близнец ведёт себя не так, как хочется — ты переживаешь не текущий момент, а весь прошлый опыт сразу. Вся жизнь сжимается в одну точку. Но это не про него — это про старую запись внутри.</p>
+    </div>
+  </div>
+</section>
+
+<div class="gline"></div>
+
+<!-- РАЗВОРОТ -->
+<section>
+  <div class="wrap">
+    <div class="sh fu">
+      <p class="sh-tag">05 · Разворот к себе</p>
+      <h2 class="sh-title">Из удержания —<br><em>к возвращению</em></h2>
+    </div>
+    <div class="steps fu">
+      <div class="step">
+        <div class="sc sc1">I</div>
+        <div>
+          <div class="st-label">Шаг первый</div>
+          <div class="st-title">Остановиться и увидеть</div>
+          <div class="st-body">Когда ум прокручивает сценарий — скажи себе «стоп» и задай вопрос: то, о чём я думаю, происходит прямо сейчас в реальности? Честный ответ — нет. Каждая мысль о нём — кирпич в реальности, которую ты строишь.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="sc sc2">II</div>
+        <div>
+          <div class="st-label">Шаг второй</div>
+          <div class="st-title">Вернуть внимание в себя</div>
+          <div class="st-body">Когда ты в мыслях о нём — ты в нём, не в себе. Возвращай фокус в тело, в дыхание, какими бы вкусными ни были мысли. Там, в мыслях о нём, ты теряешь себя.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="sc sc3">III</div>
+        <div>
+          <div class="st-label">Шаг третий</div>
+          <div class="st-title">Дать любовь той, что боится</div>
+          <div class="st-body">Внутри есть часть, которая боится — живая, уязвимая. Ей не нужна борьба, ей нужна любовь. «Я вижу тебя. Я слышу тебя. Я рядом. Я тебя не оставлю». Так ты перестаёшь быть внутри страха — и становишься той, кто даёт ему любовь.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="sc sc4">IV</div>
+        <div>
+          <div class="st-label">Шаг четвёртый</div>
+          <div class="st-title">Стать источником, а не искать опору</div>
+          <div class="st-body">Когда ты в дефиците — он отражает дефицит. Когда в целостности — отражает целостность. Перестань искать подтверждение снаружи. Ты не ищешь любовь — ты ей становишься. Из этого состояния рождается настоящее соединение.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gline"></div>
+
+<!-- ИЗ УМА В СЕРДЦЕ -->
+<section>
+  <div class="wrap">
+    <div class="sh fu">
+      <p class="sh-tag">06 · Ключ выхода</p>
+      <h2 class="sh-title">Из ума —<br><em>в сердце</em></h2>
+    </div>
+    <div class="cc fu">
+      <div class="cbr"></div><div class="cbl"></div>
+      <p class="cc-body">В уме проживание становится жёстким: он обесценивает пройденное, поднимает злость, раскручивает боль до предела и беспощаден к тебе же. <strong>Сердце не воюет с болью — оно её обнимает.</strong> Боль может быть, но она не разрывает изнутри. Переход в сердце — это не уход от чувств, а другой способ их проживать: мягче, глубже, по-настоящему исцеляюще.<br><br>И есть только два пути прожить страх потери: <em>либо плавно, через практики и перевод внимания в сердце — либо через шоковое событие, которое вытолкнет тебя туда силой.</em> Отпустить придётся в любом случае, чтобы пойти в слияние.</p>
+    </div>
+  </div>
+</section>
+
+<div class="gline"></div>
+
+<!-- ПРАКТИКА -->
+<section>
+  <div class="wrap">
+    <div class="sh fu">
+      <p class="sh-tag">07 · Инструмент</p>
+      <h2 class="sh-title">Практика<br><em>растворения страха</em></h2>
+    </div>
+    <div class="practice fu">
+      <div class="practice-tag">◈ Когда поднимается страх</div>
+      <div class="practice-title">Идти в страх до конца</div>
+      <div class="practice-body">Не убегай от страха — начни с ним разговаривать. Спокойно, без давления, можно письменно. Задавай вопросы и иди глубже с каждым ответом:</div>
+      <div class="qs">
+        <div class="q-chip">А что, если это правда?</div>
+        <div class="q-chip">И что тогда? Что дальше?</div>
+        <div class="q-chip">Что я буду делать в этой ситуации?</div>
+      </div>
+      <div class="practice-body" style="margin-top:1rem">В какой-то момент страх начинает <strong>растворяться</strong> — потому что за ним нет конечной точки, нет абсолютного разрушения. Есть просто неизвестность. И, дойдя до конца, ты обнаруживаешь: ты всё равно остаёшься собой. У тебя есть опора внутри. Ты не исчезаешь.</div>
+    </div>
+  </div>
+</section>
+
+<div class="gline"></div>
+
+<div class="closing">
+  <div class="cq-orbit"><div class="cq-gem"></div></div>
+  <p class="cq-text">«Тебе не нужно удерживать любовь. Тебе нужно вернуться к себе. И тогда любовь никуда от тебя не денется.»</p>
+</div>
+
+<footer>
+  <span>Meta Alchemy · Страх потери и отвержения</span>
+  <span>Guide · 2026</span>
+</footer>
+
+<script>
+(function(){
+  var c=document.getElementById('sf'),ctx=c.getContext('2d'),W,H,stars=[];
+  var cols=[[123,143,232],[86,200,216],[188,198,224],[74,91,176],[238,241,250]];
+  function resize(){W=c.width=window.innerWidth;H=c.height=window.innerHeight}
+  resize();window.addEventListener('resize',resize);
+  for(var i=0;i<180;i++){var col=cols[Math.floor(Math.random()*cols.length)];stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.1+.2,c:col,phase:Math.random()*Math.PI*2,speed:Math.random()*.018+.006})}
+  function draw(){ctx.clearRect(0,0,W,H);var t=Date.now()*.001;for(var i=0;i<stars.length;i++){var s=stars[i];var a=.14+.58*(.5+.5*Math.sin(s.phase+t*s.speed*6));ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle='rgba('+s.c[0]+','+s.c[1]+','+s.c[2]+','+a.toFixed(2)+')';ctx.fill()}requestAnimationFrame(draw)}
+  draw();
+  var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('in')})},{threshold:.08});
+  document.querySelectorAll('.fu').forEach(function(el){o.observe(el)});
+})();
+</script>
+</body>
+</html>
